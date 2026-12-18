@@ -13,6 +13,7 @@ use App\Models\TaxCategory;
 use App\Models\User;
 use App\Models\Warehouse;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -50,6 +51,15 @@ class CartCheckoutTest extends TestCase
             ->assertOk()
             ->assertSee('115.00')
             ->assertSee('230.00');
+    }
+
+    public function test_database_rejects_negative_catalog_prices(): void
+    {
+        $variant = $this->makeSellableVariant();
+
+        $this->expectException(QueryException::class);
+
+        $variant->update(['price' => '-1.00']);
     }
 
     public function test_signed_in_customer_cannot_modify_another_users_cart_item(): void

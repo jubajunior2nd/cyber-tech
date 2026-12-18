@@ -86,6 +86,15 @@ Phone numbers are retained as contact information and validated in E.164 format.
 - Shipping and tax configuration changes require a reason and are audited. Tax categories are deactivated rather than deleted, and the database protects product references and monetary/rate ranges.
 - Order placement is Phase 7. The original Phase 8 fulfillment-and-delivery scope was implemented alongside it because COD orders require shipment workflows. Both phases are available in the current application; online payment and external shipping integrations are not included.
 
+## Money and rounding policy
+
+- Monetary values are stored and validated in `DECIMAL(12,2)` fields; application calculations use integer minor units (hundredths) and never floating-point arithmetic.
+- The configured shop currency is server-controlled and every variant, order, and order item remains in that currency.
+- Product prices are VAT-inclusive. Tax contained in a VAT-inclusive line or shipping fee is calculated from the gross amount.
+- VAT-exclusive shipping is calculated by adding rounded shipping tax to the net shipping fee.
+- All tax ratios use half-up rounding to the nearest minor unit. Totals are derived on the server from catalog and shipping configuration; client-submitted prices, discounts, taxes, shipping, currency, and totals are rejected.
+- Immutable order records retain the purchase-time unit price, line total, tax snapshot, shipping amount, and grand total. Discounts are not implemented until a server-enforced coupon/promotion module is approved.
+
 ## Orders, fulfillment, and COD (Phases 7–8)
 
 Phase 8’s internal/manual delivery scope is complete: staff can assign shipments, assigned agents can record delivery outcomes, and the system maintains shipment history and audit records. The Phase 8 scope does not include a courier provider integration.
@@ -101,6 +110,7 @@ Phase 8’s internal/manual delivery scope is complete: staff can assign shipmen
 ## Public storefront
 
 - The home page lists only active products with active variants priced in the configured shop currency. It supports bounded text search, active-category filters, and public product detail pages.
+- Storefront navigation is selected automatically from device characteristics: desktop devices use the top bar, while mobile devices use a fixed bottom bar. Narrow browser windows also fall back to the bottom bar, and content reserves space for it.
 - Published product media is rendered using the stored alternative text. Run `php artisan storage:link` after setup so local public-disk images are served by the web server.
 - Product and variant descriptions/options are rendered with escaped Blade output. Draft products, inactive variants, and products without a currently priced active variant are not publicly reachable.
 - Customers can register and manage their profile and saved delivery addresses. Guests can browse, use a cart, validate a checkout quote, and place a COD order; guest order access requires saving the one-time lookup token.

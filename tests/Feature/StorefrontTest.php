@@ -6,6 +6,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 class StorefrontTest extends TestCase
@@ -97,15 +98,56 @@ class StorefrontTest extends TestCase
             ->assertDontSee('Local demo preview');
     }
 
-    public function test_generated_asset_urls_use_the_configured_application_origin(): void
+    public function test_generated_asset_urls_are_host_relative(): void
     {
-        $applicationUrl = rtrim((string) config('app.url'), '/');
-
         $this->withServerVariables(['HTTP_HOST' => 'untrusted.example'])
             ->get('/')
             ->assertOk()
-            ->assertSee('href="'.$applicationUrl.'/build/assets/app-', false)
+            ->assertSee('href="/build/assets/app-', false)
             ->assertDontSee('untrusted.example', false);
+    }
+
+    public function test_storefront_automatically_selects_navigation_mode_for_device(): void
+    {
+        $response = $this->get('/');
+        $response
+            ->assertOk()
+            ->assertSee('data-storefront-header', false)
+            ->assertSee('data-storefront-mobile-navigation', false)
+            ->assertDontSee('data-navigation-mode-toggle', false)
+            ->assertSee('pointer: coarse', false)
+            ->assertSee('mobileUserAgent', false)
+            ->assertSee('storefront-nav-icon', false)
+            ->assertSee('href="'.route('home').'" aria-label="Home"', false)
+            ->assertSee('aria-label="Shop"', false)
+            ->assertSee('aria-label="Cart"', false)
+            ->assertSee('aria-label="Track order"', false);
+
+        $this->assertCurrentMobileNavigationLink($response, 'Home', route('home'));
+    }
+
+    public function test_navigation_marks_the_current_cart_page(): void
+    {
+        $response = $this->get(route('cart.index'));
+        $response
+            ->assertOk()
+            ->assertSee('href="'.route('cart.index').'" aria-label="Cart"', false);
+
+        $this->assertCurrentMobileNavigationLink($response, 'Cart', route('cart.index'));
+    }
+
+    public function test_guest_navigation_combines_login_and_registration_in_account_menus(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('data-account-menu', false)
+            ->assertSee('storefront-account-menu__trigger--desktop', false)
+            ->assertSee('storefront-account-menu__trigger--mobile', false)
+            ->assertSee('aria-label="Account"', false)
+            ->assertSee('storefront-account-menu__icon', false)
+            ->assertSee('href="'.route('login').'"', false)
+            ->assertSee('href="'.route('register').'"', false)
+            ->assertSee('<div class="storefront-account-menu__options">', false);
     }
 
     public function test_product_detail_only_exposes_active_product_variants_and_prices(): void
@@ -169,6 +211,28 @@ class StorefrontTest extends TestCase
         $response->assertDontSee('<script>alert("x")</script>', false)
             ->assertDontSee('<img src=x onerror=', false)
             ->assertSee('&lt;script&gt;', false);
+    }
+
+    private function assertCurrentMobileNavigationLink(TestResponse $response, string $label, string $url): void
+    {
+        $document = new \DOMDocument;
+        $this->assertTrue($document->loadHTML(
+            $response->getContent(),
+            LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING,
+        ));
+
+        $links = (new \DOMXPath($document))->query(
+            '//nav[@data-storefront-mobile-navigation]/a[@aria-label="'.$label.'"]',
+        );
+
+        if ($links === false || $links->length !== 1) {
+            $this->fail("Expected one mobile navigation link labelled {$label}.");
+        }
+
+        $link = $links->item(0);
+        $this->assertInstanceOf(\DOMElement::class, $link);
+        $this->assertSame($url, $link->getAttribute('href'));
+        $this->assertSame('page', $link->getAttribute('aria-current'));
     }
 
     private function makeCategory(): Category

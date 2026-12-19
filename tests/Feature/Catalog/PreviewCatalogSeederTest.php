@@ -92,7 +92,6 @@ class PreviewCatalogSeederTest extends TestCase
             'address_line1' => '1 Preview Road',
             'district' => 'Dhaka',
             'city' => 'Dhaka',
-            'country_code' => 'BD',
         ])
             ->assertOk()
             ->assertSee('DEMO ONLY');

@@ -27,9 +27,7 @@
                                 <td class="px-4 py-3">{{ $staff->getRoleNames()->map(fn ($role) => str($role)->replace('-', ' ')->title())->join(', ') ?: __('No roles') }}</td>
                             @endcan
                             <td class="px-4 py-3">
-                                <span class="{{ $staff->is_active ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400' }}">
-                                    {{ $staff->is_active ? __('Active') : __('Inactive') }}
-                                </span>
+                                <x-status-badge :status="$staff->is_active ? 'active' : 'inactive'" />
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <a class="font-semibold underline underline-offset-4" href="{{ route('identity.staff.show', $staff) }}">

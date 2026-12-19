@@ -66,7 +66,9 @@
                                     <td class="px-4 py-3 font-medium">{{ $recentUser->name }}</td>
                                     <td class="px-4 py-3">{{ $recentUser->email }}</td>
                                     <td class="px-4 py-3">{{ $recentUser->staffProfile ? __('Staff') : __('Customer') }}</td>
-                                    <td class="px-4 py-3">{{ $recentUser->is_active ? __('Active') : __('Inactive') }}</td>
+                                    <td class="px-4 py-3">
+                                        <x-status-badge :status="$recentUser->is_active ? 'active' : 'inactive'" />
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
@@ -98,16 +100,99 @@
             </div>
         @endif
     @else
-        <div class="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-10 sm:px-8 sm:py-14">
-            <div>
-                <h1 class="text-3xl font-black tracking-tight">{{ __('Welcome, :name', ['name' => auth()->user()->name]) }}</h1>
-                <p class="mt-2 text-zinc-600">{{ __('Manage your customer account and recent activity.') }}</p>
-            </div>
+        <div class="customer-dashboard mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-5 sm:gap-6 sm:px-8 sm:py-10">
+            <section class="relative overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 px-5 py-5 text-white sm:px-8 sm:py-8">
+                <div class="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="max-w-xl">
+                        <p class="text-sm font-semibold text-emerald-300">{{ __('Customer account') }}</p>
+                        <h1 class="mt-2 text-2xl font-black leading-tight sm:text-3xl">{{ __('Welcome, :name', ['name' => auth()->user()->name]) }}</h1>
+                        <p class="mt-2 max-w-lg text-sm leading-6 text-zinc-300">{{ __('Everything you need for orders, addresses, and profile settings.') }}</p>
+                    </div>
+                    <a href="{{ route('orders.index') }}" wire:navigate class="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-md bg-emerald-400 px-5 text-sm font-bold text-zinc-950 transition hover:bg-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 sm:w-auto">
+                        {{ __('View my orders') }}
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </a>
+                </div>
+                <div class="absolute -right-14 -top-20 size-48 rounded-full border-[36px] border-emerald-400/10" aria-hidden="true"></div>
+            </section>
+
             <div class="grid gap-4 sm:grid-cols-3">
-                <a class="rounded-2xl border border-stone-200 bg-white p-6 font-semibold text-emerald-900 hover:border-emerald-700" href="{{ route('orders.index') }}">{{ __('View my orders') }}</a>
-                <a class="rounded-2xl border border-stone-200 bg-white p-6 font-semibold text-emerald-900 hover:border-emerald-700" href="{{ route('account.addresses.index') }}">{{ __('Manage saved addresses') }}</a>
-                <a class="rounded-2xl border border-stone-200 bg-white p-6 font-semibold text-emerald-900 hover:border-emerald-700" href="{{ route('profile.edit') }}">{{ __('Edit profile') }}</a>
+                <a href="{{ route('orders.index') }}" wire:navigate class="group flex min-h-28 flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:min-h-36 sm:p-5 dark:border-zinc-700 dark:bg-zinc-900">
+                    <div class="flex items-center justify-between">
+                        <span class="flex size-10 items-center justify-center rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        </span>
+                        <span class="text-3xl font-black">{{ $customerSummary['orders'] ?? 0 }}</span>
+                    </div>
+                    <div>
+                        <p class="font-semibold">{{ __('My orders') }}</p>
+                        <p class="mt-1 text-sm text-zinc-500">{{ __('Track status and history') }}</p>
+                    </div>
+                </a>
+
+                <a href="{{ route('account.addresses.index') }}" wire:navigate class="group flex min-h-28 flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-sky-500 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:min-h-36 sm:p-5 dark:border-zinc-700 dark:bg-zinc-900">
+                    <div class="flex items-center justify-between">
+                        <span class="flex size-10 items-center justify-center rounded-md bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg>
+                        </span>
+                        <span class="text-3xl font-black">{{ $customerSummary['addresses'] ?? 0 }}</span>
+                    </div>
+                    <div>
+                        <p class="font-semibold">{{ __('Saved addresses') }}</p>
+                        <p class="mt-1 text-sm text-zinc-500">{{ __('Manage delivery locations') }}</p>
+                    </div>
+                </a>
+
+                <a href="{{ route('profile.edit') }}" wire:navigate class="group flex min-h-28 flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-amber-500 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 sm:min-h-36 sm:p-5 dark:border-zinc-700 dark:bg-zinc-900">
+                    <div class="flex size-10 items-center justify-center rounded-md bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" /><path d="M5 20c.7-3.5 3.2-5.2 7-5.2s6.3 1.7 7 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold">{{ __('Profile settings') }}</p>
+                        <p class="mt-1 text-sm text-zinc-500">{{ __('Update your account details') }}</p>
+                    </div>
+                </a>
             </div>
+
+            <section class="overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
+                <div class="flex items-center justify-between border-b border-zinc-200 px-5 py-4 dark:border-zinc-700">
+                    <div>
+                        <h2 class="font-bold">{{ __('Recent orders') }}</h2>
+                        <p class="mt-1 text-sm text-zinc-500">{{ __('Your latest purchase activity') }}</p>
+                    </div>
+                    <a href="{{ route('orders.index') }}" wire:navigate class="text-sm font-bold text-emerald-700 hover:underline dark:text-emerald-300">{{ __('View all') }}</a>
+                </div>
+
+                @if ($recentOrders->isEmpty())
+                    <div class="px-5 py-8 text-center">
+                        <p class="font-semibold">{{ __('No orders yet') }}</p>
+                        <p class="mt-1 text-sm text-zinc-500">{{ __('Your new orders will appear here.') }}</p>
+                    </div>
+                @else
+                    <div class="divide-y divide-zinc-200 dark:divide-zinc-700">
+                        @foreach ($recentOrders as $order)
+                            <a href="{{ route('orders.show', ['orderNumber' => $order->order_number]) }}" wire:navigate class="grid gap-3 px-5 py-4 transition hover:bg-zinc-50 sm:grid-cols-[1fr_auto] sm:items-center dark:hover:bg-zinc-800">
+                                <div class="min-w-0">
+                                    <p class="truncate font-bold">{{ $order->order_number }}</p>
+                                    <p class="mt-1 text-sm text-zinc-500">{{ $order->created_at->format('M j, Y') }} · {{ str_replace('_', ' ', $order->fulfillment_status) }}</p>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 sm:justify-end">
+                                    <x-status-badge :status="$order->status" />
+                                    <p class="font-bold">{{ $order->currency }} {{ $order->grand_total }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </section>
+
+            <a href="{{ route('home') }}" wire:navigate class="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-5 py-4 text-sm transition hover:border-emerald-600 hover:text-emerald-700 dark:border-zinc-700 dark:bg-zinc-900">
+                <div>
+                    <p class="font-semibold">{{ __('Continue shopping') }}</p>
+                    <p class="mt-1 text-zinc-500">{{ __('Explore the latest products') }}</p>
+                </div>
+                <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
         </div>
     @endif
 </x-layouts::app>

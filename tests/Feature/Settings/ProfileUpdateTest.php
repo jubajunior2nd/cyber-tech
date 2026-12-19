@@ -27,7 +27,7 @@ class ProfileUpdateTest extends TestCase
         $response = Livewire::test('pages::settings.profile')
             ->set('name', 'Test User')
             ->set('email', 'test@example.com')
-            ->set('phone', '+8801712345678')
+            ->set('phone', '01712345678')
             ->call('updateProfileInformation');
 
         $response->assertHasNoErrors();
@@ -36,7 +36,7 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertEquals('Test User', $user->name);
         $this->assertEquals('test@example.com', $user->email);
-        $this->assertEquals('+8801712345678', $user->phone);
+        $this->assertEquals('01712345678', $user->phone);
         $this->assertNull($user->email_verified_at);
     }
 
@@ -118,10 +118,12 @@ class ProfileUpdateTest extends TestCase
             'order_number' => 'ORDER-RETENTION-001',
             'recipient_name' => $user->name,
             'recipient_email' => $user->email,
-            'recipient_phone' => $user->phone,
+            'recipient_phone' => '01712345678',
+            'recipient_email' => $user->email,
+            'division' => 'Dhaka',
             'address_line1' => '1 Example Road',
             'district' => 'Dhaka',
-            'city' => 'Dhaka',
+            'city' => 'Dhanmondi',
             'country_code' => 'BD',
             'currency' => 'BDT',
             'product_subtotal' => '100.00',

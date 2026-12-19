@@ -26,7 +26,10 @@ class DashboardTest extends TestCase
         $this->actingAs($user);
 
         $response = $this->get(route('dashboard'));
-        $response->assertOk();
+        $response->assertOk()
+            ->assertSee('Skip to main content')
+            ->assertSee('href="#main-content"', false)
+            ->assertSee('<main id="main-content" tabindex="-1">', false);
     }
 
     public function test_super_admin_must_confirm_totp_before_accessing_the_dashboard(): void

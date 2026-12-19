@@ -26,8 +26,8 @@
                             <td class="p-4 font-semibold"><a class="text-emerald-800 underline" href="{{ route('admin.orders.show', ['orderNumber' => $order->order_number]) }}">{{ $order->order_number }}</a></td>
                             <td class="p-4">{{ $order->recipient_name }}</td>
                             <td class="p-4">{{ $order->currency }} {{ $order->grand_total }}</td>
-                            <td class="p-4">{{ str_replace('_', ' ', $order->payment_status) }}</td>
-                            <td class="p-4">{{ str_replace('_', ' ', $order->fulfillment_status) }}</td>
+                            <td class="p-4"><x-status-badge :status="$order->payment_status" /></td>
+                            <td class="p-4"><x-status-badge :status="$order->fulfillment_status" /></td>
                         </tr>
                     @empty
                         <tr><td class="p-6 text-zinc-600" colspan="5">{{ __('No orders have been placed.') }}</td></tr>

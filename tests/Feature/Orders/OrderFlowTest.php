@@ -336,11 +336,10 @@ class OrderFlowTest extends TestCase
         return [
             'name' => 'Test Customer',
             'email' => 'customer@example.test',
-            'phone' => '+8801700000000',
+            'phone' => '01700000000',
             'address_line1' => '1 Example Road',
             'district' => 'Dhaka',
             'city' => 'Dhaka',
-            'country_code' => 'BD',
         ];
     }
 

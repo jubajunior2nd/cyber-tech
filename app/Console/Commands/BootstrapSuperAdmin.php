@@ -15,7 +15,7 @@ class BootstrapSuperAdmin extends Command
     {
         $name = $this->ask('Name');
         $email = $this->ask('Email');
-        $phone = $this->ask('Phone number in E.164 format');
+        $phone = $this->ask('Phone number (starts with 01)');
         $password = $this->secret('Password');
         $passwordConfirmation = $this->secret('Confirm password');
 

@@ -110,7 +110,12 @@
                                 <div class="flex flex-col gap-3 p-4">
                                     <p class="text-sm">{{ $media->alt_text }}</p>
                                     @can('catalog.products.update')
-                                        <form method="POST" action="{{ route('catalog.products.media.destroy', [$product, $media]) }}" class="flex flex-col gap-3">
+                                        <form
+                                            method="POST"
+                                            action="{{ route('catalog.products.media.destroy', [$product, $media]) }}"
+                                            class="flex flex-col gap-3"
+                                            data-confirm="{{ __('Remove this product image?') }}"
+                                        >
                                             @csrf
                                             @method('DELETE')
                                             <flux:input name="reason" :label="__('Reason for removing this image')" required maxlength="1000" />

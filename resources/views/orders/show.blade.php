@@ -56,7 +56,7 @@
                         {{ $order->address_line1 }}<br>
                         @if ($order->address_line2) {{ $order->address_line2 }}<br> @endif
                         {{ $order->city }}, {{ $order->district }} {{ $order->postal_code }}<br>
-                        {{ $order->country_code }}
+                        {{ __('Bangladesh') }}
                     </address>
                 </section>
 

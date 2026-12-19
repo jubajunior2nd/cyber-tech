@@ -8,9 +8,7 @@
                 <flux:heading size="xl" class="mt-3">{{ $staff->name }}</flux:heading>
                 <flux:text>{{ $staff->staffProfile->job_title ?? __('Staff account') }}</flux:text>
             </div>
-            <span class="{{ $staff->is_active ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400' }}">
-                {{ $staff->is_active ? __('Active') : __('Inactive') }}
-            </span>
+            <x-status-badge :status="$staff->is_active ? 'active' : 'inactive'" />
         </div>
 
         @if (session('status'))
@@ -40,7 +38,12 @@
             <section class="rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
                 <flux:heading>{{ __('Account access') }}</flux:heading>
                 <flux:text class="mt-1">{{ __('Activation changes are audited and end existing sessions.') }}</flux:text>
-                <form method="POST" action="{{ route('identity.staff.status.update', $staff) }}" class="mt-4 flex flex-col gap-4">
+                <form
+                    method="POST"
+                    action="{{ route('identity.staff.status.update', $staff) }}"
+                    class="mt-4 flex flex-col gap-4"
+                    data-confirm="{{ $staff->is_active ? __('Deactivate this staff account and end its sessions?') : __('Activate this staff account?') }}"
+                >
                     @csrf
                     @method('PATCH')
                     <input type="hidden" name="is_active" value="{{ $staff->is_active ? '0' : '1' }}">
@@ -63,7 +66,12 @@
                     <section class="rounded-xl border border-zinc-200 p-5 dark:border-zinc-700">
                         <flux:heading>{{ __('Role assignments') }}</flux:heading>
                         <flux:text class="mt-1">{{ __('You may grant only roles whose permissions you already hold. Every change requires a reason and is audited.') }}</flux:text>
-                        <form method="POST" action="{{ route('identity.staff.roles.update', $staff) }}" class="mt-4 flex flex-col gap-4">
+                        <form
+                            method="POST"
+                            action="{{ route('identity.staff.roles.update', $staff) }}"
+                            class="mt-4 flex flex-col gap-4"
+                            data-confirm="{{ __('Save these role assignments? This access change is audited.') }}"
+                        >
                             @csrf
                             @method('PUT')
                             <label for="staff-roles" class="text-sm font-medium">{{ __('Roles') }}</label>

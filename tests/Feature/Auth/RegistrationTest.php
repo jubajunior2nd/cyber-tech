@@ -23,7 +23,7 @@ class RegistrationTest extends TestCase
         $registrationResponse = $this->post(route('register.store'), [
             'name' => 'John Doe',
             'email' => 'John.Doe@example.test',
-            'phone' => '+8801712345678',
+            'phone' => '01712345678',
             'password' => 'StrongPassword1!',
             'password_confirmation' => 'StrongPassword1!',
         ])->assertRedirect(route('dashboard'));
@@ -45,7 +45,7 @@ class RegistrationTest extends TestCase
         $this->get(route('dashboard'))
             ->assertOk()
             ->assertSee('Welcome, John Doe')
-            ->assertSee('Manage saved addresses');
+            ->assertSee('Saved addresses');
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('href="'.route('dashboard').'"', false)
@@ -61,14 +61,14 @@ class RegistrationTest extends TestCase
     {
         User::factory()->create([
             'email' => 'existing@example.test',
-            'phone' => '+8801712345678',
+            'phone' => '01712345678',
         ]);
 
         $this->from(route('register'))
             ->post(route('register.store'), [
                 'name' => 'Duplicate Customer',
                 'email' => 'Existing@Example.Test',
-                'phone' => '+8801712345678',
+                'phone' => '01712345678',
                 'password' => 'StrongPassword1!',
                 'password_confirmation' => 'StrongPassword1!',
             ])
@@ -97,7 +97,7 @@ class RegistrationTest extends TestCase
         $this->post(route('register.store'), [
             'name' => 'Attempted Admin',
             'email' => 'attempted-admin@example.test',
-            'phone' => '+8801712345679',
+            'phone' => '01712345679',
             'password' => 'StrongPassword1!',
             'password_confirmation' => 'StrongPassword1!',
             'user_id' => $existingUser->id,

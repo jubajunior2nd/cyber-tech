@@ -160,11 +160,13 @@ class CartCheckoutTest extends TestCase
         $customer->customerAddresses()->create([
             'label' => 'Home',
             'recipient_name' => 'Saved Recipient',
-            'recipient_phone' => '+8801712345678',
+            'recipient_phone' => '01712345678',
+            'recipient_email' => 'saved@example.test',
+            'division' => 'Dhaka',
             'address_line1' => '12 Saved Road',
             'address_line2' => 'Apartment 4',
             'district' => 'Dhaka',
-            'city' => 'Dhaka',
+            'city' => 'Dhanmondi',
             'postal_code' => '1200',
             'country_code' => 'BD',
             'is_default' => true,
@@ -181,7 +183,7 @@ class CartCheckoutTest extends TestCase
             ->assertOk()
             ->assertSee('Saved Recipient')
             ->assertSee($customer->email)
-            ->assertSee('+8801712345678')
+            ->assertSee('01712345678')
             ->assertSee('12 Saved Road')
             ->assertSee('Prefilled from saved address: Home');
     }
@@ -194,10 +196,12 @@ class CartCheckoutTest extends TestCase
         $foreignAddress = $otherCustomer->customerAddresses()->create([
             'label' => 'Private',
             'recipient_name' => 'Private Recipient',
-            'recipient_phone' => '+8801712345679',
+            'recipient_phone' => '01712345679',
+            'recipient_email' => 'private@example.test',
+            'division' => 'Dhaka',
             'address_line1' => 'Private Address',
             'district' => 'Dhaka',
-            'city' => 'Dhaka',
+            'city' => 'Dhanmondi',
             'country_code' => 'BD',
             'is_default' => true,
         ]);
@@ -377,11 +381,10 @@ class CartCheckoutTest extends TestCase
         return [
             'name' => 'Test Customer',
             'email' => 'customer@example.test',
-            'phone' => '+8801700000000',
+            'phone' => '01700000000',
             'address_line1' => '1 Example Road',
             'district' => 'Dhaka',
             'city' => 'Dhaka',
-            'country_code' => 'BD',
         ];
     }
 

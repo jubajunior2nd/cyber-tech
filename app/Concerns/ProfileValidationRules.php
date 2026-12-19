@@ -52,7 +52,7 @@ trait ProfileValidationRules
     }
 
     /**
-     * Get the validation rules used to validate E.164 phone numbers.
+     * Get the validation rules used to validate Bangladesh mobile numbers.
      *
      * @return array<int, Unique|ValidationRule|array<mixed>|string>
      */
@@ -61,7 +61,7 @@ trait ProfileValidationRules
         return [
             'required',
             'string',
-            'regex:/^\+[1-9]\d{7,14}$/',
+            'regex:/^01\d{9}$/',
             $userId === null
                 ? Rule::unique(User::class, 'phone')
                 : Rule::unique(User::class, 'phone')->ignore($userId),

@@ -39,7 +39,13 @@ class CustomerAddressesTest extends TestCase
         ], $audit->after);
         $this->get(route('account.addresses.create'))
             ->assertOk()
-            ->assertSee('Add address');
+            ->assertSee('Add address')
+            ->assertSee($customer->name)
+            ->assertSee($customer->email)
+            ->assertSee($customer->phone)
+            ->assertSee('12 Sample Road')
+            ->assertSee('Dhaka')
+            ->assertSee('Dhanmondi');
         $this->get(route('account.addresses.edit', $address))
             ->assertOk()
             ->assertSee('Sample Customer');
@@ -56,10 +62,10 @@ class CustomerAddressesTest extends TestCase
         $firstAddress = CustomerAddress::query()->sole();
 
         $this->post(route('account.addresses.store'), $this->addressData([
-            'label' => 'Work',
+            'label' => 'Office',
             'is_default' => '1',
         ]))->assertRedirect();
-        $secondAddress = CustomerAddress::query()->where('label', 'Work')->sole();
+        $secondAddress = CustomerAddress::query()->where('label', 'Office')->sole();
 
         $this->assertNull($firstAddress->fresh()->is_default);
         $this->assertTrue($secondAddress->is_default);
@@ -78,6 +84,25 @@ class CustomerAddressesTest extends TestCase
 
         $this->assertTrue($firstAddress->fresh()->is_default);
         $this->assertDatabaseMissing('customer_addresses', ['id' => $secondAddress->id]);
+    }
+
+    public function test_address_email_is_optional_and_label_is_restricted_to_home_or_office(): void
+    {
+        $customer = User::factory()->create();
+
+        $this->actingAs($customer)
+            ->post(route('account.addresses.store'), $this->addressData(['recipient_email' => '', 'label' => 'Home']))
+            ->assertRedirect(route('account.addresses.index'))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('customer_addresses', [
+            'user_id' => $customer->id,
+            'label' => 'Home',
+            'recipient_email' => null,
+        ]);
+
+        $this->post(route('account.addresses.store'), $this->addressData(['label' => 'Other']))
+            ->assertSessionHasErrors(['label']);
     }
 
     public function test_customers_cannot_view_or_change_another_customers_address(): void
@@ -129,11 +154,13 @@ class CustomerAddressesTest extends TestCase
         return array_replace([
             'label' => 'Home',
             'recipient_name' => 'Sample Customer',
-            'recipient_phone' => '+8801712345678',
+            'recipient_phone' => '01712345678',
+            'recipient_email' => 'sample@example.test',
+            'division' => 'Dhaka',
             'address_line1' => '12 Sample Road',
             'address_line2' => 'Apartment 4',
             'district' => 'Dhaka',
-            'city' => 'Dhaka',
+            'city' => 'Dhanmondi',
             'postal_code' => '1200',
         ], $overrides);
     }

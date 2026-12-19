@@ -51,7 +51,11 @@
                                 <p class="text-xs text-zinc-500">{{ __('Line total') }}</p>
                                 <p class="font-bold">{{ $currency }} {{ $line['line_total'] }}</p>
                             </div>
-                            <form method="POST" action="{{ route('cart.items.destroy', $line['item']) }}">
+                            <form
+                                method="POST"
+                                action="{{ route('cart.items.destroy', $line['item']) }}"
+                                data-confirm="{{ __('Remove this item from your cart?') }}"
+                            >
                                 @csrf
                                 @method('DELETE')
                                 <button class="rounded-lg px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50" type="submit">{{ __('Remove') }}</button>

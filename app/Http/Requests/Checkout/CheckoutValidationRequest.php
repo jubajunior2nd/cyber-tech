@@ -5,7 +5,6 @@ namespace App\Http\Requests\Checkout;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
-use Illuminate\Validation\Rule;
 
 class CheckoutValidationRequest extends FormRequest
 {
@@ -37,7 +36,7 @@ class CheckoutValidationRequest extends FormRequest
             'postal_code' => $this->filled('postal_code')
                 ? $this->string('postal_code')->toString()
                 : null,
-            'country_code' => $this->string('country_code')->toString(),
+            'country_code' => 'BD',
         ];
     }
 
@@ -54,13 +53,13 @@ class CheckoutValidationRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'regex:/^\+[1-9]\d{1,14}$/D'],
+            'phone' => ['required', 'string', 'regex:/^01\d{9}$/D'],
             'address_line1' => ['required', 'string', 'max:255'],
             'address_line2' => ['nullable', 'string', 'max:255'],
             'district' => ['required', 'string', 'max:120'],
             'city' => ['required', 'string', 'max:120'],
             'postal_code' => ['nullable', 'string', 'max:24'],
-            'country_code' => ['required', Rule::in(['BD'])],
+            'country_code' => ['prohibited'],
             'price' => ['prohibited'],
             'subtotal' => ['prohibited'],
             'shipping' => ['prohibited'],

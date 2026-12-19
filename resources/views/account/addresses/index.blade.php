@@ -35,16 +35,21 @@
                             <address class="mt-3 not-italic text-sm leading-6 text-zinc-700">
                                 {{ $address->recipient_name }}<br>
                                 {{ $address->recipient_phone }}<br>
+                                @if ($address->recipient_email) {{ $address->recipient_email }}<br> @endif
                                 {{ $address->address_line1 }}<br>
                                 @if ($address->address_line2) {{ $address->address_line2 }}<br> @endif
-                                {{ $address->city }}, {{ $address->district }} {{ $address->postal_code }}<br>
-                                {{ $address->country_code }}
+                                {{ $address->city }}, {{ $address->district }}{{ $address->division ? ', '.$address->division : '' }} {{ $address->postal_code }}<br>
+                                {{ __('Bangladesh') }}
                             </address>
                         </div>
                         <div class="flex flex-wrap gap-3 text-sm font-semibold">
                             <a class="text-emerald-800 underline" href="{{ route('account.addresses.edit', $address) }}">{{ __('Edit') }}</a>
                             <a class="text-emerald-800 underline" href="{{ route('checkout.show', ['address' => $address->id]) }}">{{ __('Use at checkout') }}</a>
-                            <form method="POST" action="{{ route('account.addresses.destroy', $address) }}" onsubmit="return confirm(@js(__('Delete this saved address?')))">
+                            <form
+                                method="POST"
+                                action="{{ route('account.addresses.destroy', $address) }}"
+                                data-confirm="{{ __('Delete this saved address?') }}"
+                            >
                                 @csrf
                                 @method('DELETE')
                                 <button class="text-red-700 underline" type="submit">{{ __('Delete') }}</button>

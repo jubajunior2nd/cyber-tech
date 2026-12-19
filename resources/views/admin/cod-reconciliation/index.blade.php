@@ -24,7 +24,12 @@
                         </div>
                         <p class="font-bold">{{ $collection->order->currency }} {{ $collection->collected_amount }}</p>
                     </div>
-                    <form method="POST" action="{{ route('admin.cod-reconciliation.reconcile', $collection) }}" class="mt-5 grid gap-3 border-t border-zinc-200 pt-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+                    <form
+                        method="POST"
+                        action="{{ route('admin.cod-reconciliation.reconcile', $collection) }}"
+                        class="mt-5 grid gap-3 border-t border-zinc-200 pt-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+                        data-confirm="{{ __('Reconcile this COD collection? This financial change is audited.') }}"
+                    >
                         @csrf
                         <label class="flex flex-col gap-1 text-sm font-medium">
                             <span>{{ __('Cash handover amount') }} ({{ $collection->order->currency }})</span>

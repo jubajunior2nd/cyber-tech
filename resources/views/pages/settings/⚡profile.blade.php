@@ -69,11 +69,14 @@ new #[Title('Profile settings')] class extends Component {
 
             <flux:input
                 wire:model="phone"
-                :label="__('Phone number (international format)')"
+                :label="__('Mobile number')"
                 type="tel"
                 required
                 autocomplete="tel"
-                placeholder="+8801XXXXXXXXX"
+                placeholder="01XXXXXXXXX"
+                pattern="01[0-9]{9}"
+                maxlength="11"
+                minlength="11"
             />
 
             <div class="flex items-center gap-4">

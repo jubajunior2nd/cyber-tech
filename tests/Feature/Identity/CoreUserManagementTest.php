@@ -77,7 +77,7 @@ class CoreUserManagementTest extends TestCase
                 'type' => 'customer',
                 'name' => 'New Customer',
                 'email' => '  CUSTOMER@EXAMPLE.COM ',
-                'phone' => '+8801700000001',
+                'phone' => '01700000001',
                 'reason' => 'Customer requested an account.',
             ])
             ->assertRedirect(route('identity.users.index'))
@@ -106,7 +106,7 @@ class CoreUserManagementTest extends TestCase
                 'type' => 'staff',
                 'name' => 'New Staff',
                 'email' => 'new-staff@example.com',
-                'phone' => '+8801700000002',
+                'phone' => '01700000002',
                 'job_title' => 'Product specialist',
                 'roles' => ['product-manager'],
                 'reason' => 'Approved staff onboarding.',
@@ -132,7 +132,7 @@ class CoreUserManagementTest extends TestCase
                 'type' => 'customer',
                 'name' => 'No Mail Customer',
                 'email' => 'no-mail@example.com',
-                'phone' => '+8801700000003',
+                'phone' => '01700000003',
                 'reason' => 'Approved account.',
             ])
             ->assertSessionHasErrors('email');
@@ -152,7 +152,7 @@ class CoreUserManagementTest extends TestCase
                 'type' => 'customer',
                 'name' => 'Unsafe Fallback',
                 'email' => 'unsafe-fallback@example.com',
-                'phone' => '+8801700000006',
+                'phone' => '01700000006',
                 'reason' => 'Approved account.',
             ])
             ->assertSessionHasErrors('email');
@@ -172,7 +172,7 @@ class CoreUserManagementTest extends TestCase
                 'type' => 'customer',
                 'name' => 'Role Injection',
                 'email' => 'role-injection@example.com',
-                'phone' => '+8801700000004',
+                'phone' => '01700000004',
                 'roles' => ['super-admin'],
                 'is_active' => false,
                 'reason' => 'Invalid attempt.',
@@ -199,7 +199,7 @@ class CoreUserManagementTest extends TestCase
                 'type' => 'staff',
                 'name' => 'Escalation Attempt',
                 'email' => 'escalation@example.com',
-                'phone' => '+8801700000005',
+                'phone' => '01700000005',
                 'job_title' => 'Operator',
                 'roles' => ['super-admin'],
                 'reason' => 'Attempted role escalation.',
@@ -281,10 +281,12 @@ class CoreUserManagementTest extends TestCase
             'fulfillment_status' => 'unassigned',
             'recipient_name' => $customer->name,
             'recipient_email' => $customer->email,
-            'recipient_phone' => $customer->phone,
+            'recipient_phone' => '01712345678',
+            'recipient_email' => $customer->email,
+            'division' => 'Dhaka',
             'address_line1' => '1 Example Street',
             'district' => 'Dhaka',
-            'city' => 'Dhaka',
+            'city' => 'Dhanmondi',
             'country_code' => 'BD',
             'currency' => 'BDT',
             'product_subtotal' => '100.00',

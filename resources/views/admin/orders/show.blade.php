@@ -25,7 +25,12 @@
                     <dt>{{ __('Total') }}</dt><dd class="font-bold">{{ $order->currency }} {{ $order->grand_total }}</dd>
                 </dl>
                 @if ($order->status === 'placed' && in_array($order->fulfillment_status, ['unassigned', 'assigned'], true))
-                    <form method="POST" action="{{ route('admin.orders.cancel', ['orderNumber' => $order->order_number]) }}" class="mt-5 flex flex-col gap-3 border-t border-zinc-200 pt-5">
+                    <form
+                        method="POST"
+                        action="{{ route('admin.orders.cancel', ['orderNumber' => $order->order_number]) }}"
+                        class="mt-5 flex flex-col gap-3 border-t border-zinc-200 pt-5"
+                        data-confirm="{{ __('Cancel this order and release its reserved stock?') }}"
+                    >
                         @csrf
                         <label class="flex flex-col gap-1 text-sm font-medium">
                             <span>{{ __('Cancellation reason') }}</span>
@@ -45,7 +50,7 @@
                     {{ $order->address_line1 }}<br>
                     @if ($order->address_line2) {{ $order->address_line2 }}<br> @endif
                     {{ $order->city }}, {{ $order->district }} {{ $order->postal_code }}<br>
-                    {{ $order->country_code }}
+                    {{ __('Bangladesh') }}
                 </address>
             </section>
         </div>

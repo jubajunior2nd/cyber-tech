@@ -150,6 +150,15 @@ class StorefrontTest extends TestCase
             ->assertSee('<div class="storefront-account-menu__options">', false);
     }
 
+    public function test_storefront_layout_exposes_skip_navigation_and_main_landmark(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Skip to main content')
+            ->assertSee('href="#main-content"', false)
+            ->assertSee('<main id="main-content" tabindex="-1">', false);
+    }
+
     public function test_product_detail_only_exposes_active_product_variants_and_prices(): void
     {
         $product = $this->makePublishedProduct('Insulated Bottle', 'insulated-bottle');

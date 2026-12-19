@@ -88,7 +88,7 @@ class PreviewCatalogSeederTest extends TestCase
         $this->post(route('checkout.validate'), [
             'name' => 'Preview Visitor',
             'email' => 'preview@example.test',
-            'phone' => '+8801700000000',
+            'phone' => '01700000000',
             'address_line1' => '1 Preview Road',
             'district' => 'Dhaka',
             'city' => 'Dhaka',

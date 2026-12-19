@@ -23,7 +23,7 @@
                 {{ $shipment->order->address_line1 }}<br>
                 @if ($shipment->order->address_line2) {{ $shipment->order->address_line2 }}<br> @endif
                 {{ $shipment->order->city }}, {{ $shipment->order->district }} {{ $shipment->order->postal_code }}<br>
-                {{ $shipment->order->country_code }}
+                {{ __('Bangladesh') }}
             </address>
             <p class="mt-4 font-bold">{{ __('Collect exactly') }}: {{ $shipment->order->currency }} {{ $shipment->order->grand_total }}</p>
             <p class="mt-1 text-sm text-zinc-600">{{ __('This is a cash-on-delivery order. Never change its price or mark it reconciled.') }}</p>
@@ -39,7 +39,12 @@
         </section>
 
         @if ($shipment->status === 'assigned')
-            <form method="POST" action="{{ route('delivery.shipments.update', $shipment) }}" class="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5">
+            <form
+                method="POST"
+                action="{{ route('delivery.shipments.update', $shipment) }}"
+                class="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5"
+                data-confirm="{{ __('Confirm delivery and record the exact COD collection?') }}"
+            >
                 @csrf
                 <input type="hidden" name="status" value="out_for_delivery">
                 <label class="flex flex-col gap-1 text-sm font-medium">

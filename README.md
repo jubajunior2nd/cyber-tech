@@ -27,12 +27,22 @@ Tests use SQLite in memory and do not require a production database.
    The setup script installs dependencies, creates a local application key if needed, runs migrations, and builds frontend assets. The optional preview seeder is restricted to `APP_ENV=local`; it creates fictional products, VAT classes, demo shipping settings, and opening stock with movement/audit history. It never creates user accounts, and it does not overwrite existing shipping settings or stock balances.
 4. Start the application with `composer run dev`.
 5. In a separate terminal, run `php artisan schedule:work` to process time-based tasks such as expiring inventory reservations and pending COD orders, and pruning expired guest carts.
+6. In a separate terminal, run `php artisan queue:work --tries=3 --timeout=90` when queued jobs or email are enabled.
 
 For a GitHub Codespaces preview, set `APP_URL` in the local `.env` to the forwarded HTTPS origin for port 8000 (for example, `https://<codespace-name>-8000.<forwarding-domain>`). This keeps generated CSS, JavaScript, and navigation URLs on the Codespaces host instead of `localhost`.
 
 Run `composer test` for formatting checks, static analysis, and automated tests. Run `composer audit` to check PHP dependency advisories.
 
 Do not run setup, migrations, seeders, or destructive database commands against production as part of local development.
+
+## Environment separation
+
+- **Local:** copy `.env.example` to `.env`, use a disposable database, and enable the optional preview seeder only for local demonstration.
+- **Test:** CI and `phpunit.xml` use SQLite in memory, array cache/session/queue drivers, and a fixed test application key.
+- **Staging:** use a separate database and credentials, `APP_ENV=staging`, `APP_DEBUG=false`, HTTPS `APP_URL`, and secret-manager-provided `APP_KEY`.
+- **Production:** use a separate least-privilege database, `APP_ENV=production`, `APP_DEBUG=false`, a unique permanent `APP_KEY`, Redis for cache/queues when available, HTTPS, and managed secrets.
+- Never copy `.env`, production database dumps, API keys, or real customer records into this repository or test fixtures.
+- Before production deployment, confirm backups, scheduler/queue workers, storage permissions, trusted proxy settings, mail transport, and HTTPS/TLS configuration.
 
 ## Identity and access foundation
 

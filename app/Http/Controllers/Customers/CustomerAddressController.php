@@ -23,10 +23,19 @@ class CustomerAddressController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+
+        $defaultAddress = $user->customerAddresses()
+            ->whereNotNull('is_default')
+            ->first();
+
         return view('account.addresses.form', [
             'address' => null,
+            'prefillAddress' => $defaultAddress,
+            'accountUser' => $user,
         ]);
     }
 
@@ -50,6 +59,8 @@ class CustomerAddressController extends Controller
 
         return view('account.addresses.form', [
             'address' => $address,
+            'prefillAddress' => null,
+            'accountUser' => $user,
         ]);
     }
 

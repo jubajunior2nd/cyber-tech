@@ -19,7 +19,40 @@ use App\Http\Controllers\Inventory\InventoryController;
 use App\Http\Controllers\Orders\AdminOrderController;
 use App\Http\Controllers\Orders\OrdersController;
 use App\Http\Controllers\StorefrontController;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/health/ready', function () {
+    $databaseAvailable = true;
+    $cacheAvailable = true;
+
+    try {
+        DB::select('SELECT 1');
+    } catch (Throwable) {
+        $databaseAvailable = false;
+    }
+
+    $cacheKey = 'health.ready.'.bin2hex(random_bytes(8));
+
+    try {
+        Cache::store()->put($cacheKey, true, 10);
+        $cacheAvailable = Cache::store()->get($cacheKey) === true;
+        Cache::store()->forget($cacheKey);
+    } catch (Throwable) {
+        $cacheAvailable = false;
+    }
+
+    $healthy = $databaseAvailable && $cacheAvailable;
+
+    return response()->json([
+        'status' => $healthy ? 'ready' : 'unavailable',
+        'checks' => [
+            'database' => $databaseAvailable,
+            'cache' => $cacheAvailable,
+        ],
+    ], $healthy ? 200 : 503);
+})->name('health.ready');
 
 Route::get('/', [StorefrontController::class, 'index'])->name('home');
 Route::get('/products/{slug}', [StorefrontController::class, 'show'])

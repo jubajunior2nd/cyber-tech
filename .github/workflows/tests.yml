@@ -39,3 +39,6 @@ jobs:
 
       - name: Run CI Checks
         run: composer ci:check
+
+      - name: Audit PHP dependencies
+        run: composer audit --no-interaction

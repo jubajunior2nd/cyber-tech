@@ -19,7 +19,11 @@
                         <div>
                             <h2 class="font-bold">{{ $order->order_number }}</h2>
                             <p class="mt-1 text-sm text-zinc-600">{{ $order->created_at->format('M j, Y H:i') }} · {{ __('Order: :status', ['status' => str_replace('_', ' ', $order->status)]) }}</p>
-                            <p class="mt-1 text-sm text-zinc-600">{{ __('Payment: :status', ['status' => str_replace('_', ' ', $order->payment_status)]) }} · {{ __('Delivery: :status', ['status' => str_replace('_', ' ', $order->fulfillment_status)]) }}</p>
+                            <div class="mt-2 flex flex-wrap gap-2">
+                                <x-status-badge :status="$order->status" />
+                                <x-status-badge :status="$order->payment_status" />
+                                <x-status-badge :status="$order->fulfillment_status" />
+                            </div>
                         </div>
                         <p class="font-bold">{{ $order->currency }} {{ $order->grand_total }}</p>
                     </a>

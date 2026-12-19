@@ -47,7 +47,12 @@
                             <td class="px-4 py-3 font-semibold">{{ $quantity - $reserved }}</td>
                             @can('inventory.stock.adjust')
                                 <td class="px-4 py-3">
-                                    <form method="POST" action="{{ route('inventory.stock.adjust', $variant) }}" class="flex min-w-72 flex-col gap-2">
+                                    <form
+                                        method="POST"
+                                        action="{{ route('inventory.stock.adjust', $variant) }}"
+                                        class="flex min-w-72 flex-col gap-2"
+                                        data-confirm="{{ __('Apply this stock adjustment? This change is audited and cannot be edited later.') }}"
+                                    >
                                         @csrf
                                         <label class="sr-only" for="quantity-delta-{{ $variant->id }}">{{ __('Quantity change') }}</label>
                                         <input

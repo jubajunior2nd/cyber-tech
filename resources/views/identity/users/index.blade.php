@@ -57,9 +57,7 @@
                                 </td>
                             @endcan
                             <td class="px-4 py-3">
-                                <span class="{{ $user->is_active ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400' }}">
-                                    {{ $user->is_active ? __('Active') : __('Inactive') }}
-                                </span>
+                                <x-status-badge :status="$user->is_active ? 'active' : 'inactive'" />
                             </td>
                             <td class="px-4 py-3 text-right">
                                 @if ($user->staffProfile)
@@ -76,7 +74,7 @@
                                             method="POST"
                                             action="{{ route('identity.users.destroy', $user) }}"
                                             class="flex min-w-56 flex-col items-end gap-2"
-                                            onsubmit="return confirm('{{ __('Permanently delete this customer account?') }}')"
+                                            data-confirm="{{ __('Permanently delete this customer account?') }}"
                                         >
                                             @csrf
                                             @method('DELETE')

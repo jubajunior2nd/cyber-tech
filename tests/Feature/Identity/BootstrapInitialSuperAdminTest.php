@@ -28,7 +28,7 @@ class BootstrapInitialSuperAdminTest extends TestCase
         $user = app(BootstrapInitialSuperAdmin::class)->handle(
             'Initial Admin',
             'ADMIN@example.com',
-            '+8801712345678',
+            '01712345678',
             'a-long-enough-password',
             'a-long-enough-password',
         );
@@ -49,7 +49,7 @@ class BootstrapInitialSuperAdminTest extends TestCase
         $this->makeInitialSuperAdmin();
 
         try {
-            $this->makeInitialSuperAdmin('second@example.com', '+8801712345679');
+            $this->makeInitialSuperAdmin('second@example.com', '01712345679');
             $this->fail('A second privileged bootstrap should be rejected.');
         } catch (\LogicException $exception) {
             $this->assertStringContainsString('bootstrap is closed', $exception->getMessage());
@@ -78,8 +78,8 @@ class BootstrapInitialSuperAdminTest extends TestCase
     public function test_it_rejects_invalid_phone_numbers_without_creating_an_account(): void
     {
         try {
-            $this->makeInitialSuperAdmin(phone: '01712345678');
-            $this->fail('A non-E.164 phone number should be rejected.');
+            $this->makeInitialSuperAdmin(phone: '+8801712345678');
+            $this->fail('A dialing-prefix phone number should be rejected.');
         } catch (ValidationException $exception) {
             $this->assertArrayHasKey('phone', $exception->errors());
         }
@@ -89,7 +89,7 @@ class BootstrapInitialSuperAdminTest extends TestCase
 
     private function makeInitialSuperAdmin(
         string $email = 'admin@example.com',
-        string $phone = '+8801712345678',
+        string $phone = '01712345678',
     ): User {
         return app(BootstrapInitialSuperAdmin::class)->handle(
             'Initial Admin',

@@ -35,7 +35,7 @@
             @error('email')
                 <flux:text variant="danger">{{ $message }}</flux:text>
             @enderror
-            <flux:input name="phone" type="tel" :label="__('Phone (E.164 format)')" value="{{ old('phone') }}" required maxlength="16" placeholder="+8801XXXXXXXXX" />
+            <flux:input name="phone" type="tel" :label="__('Mobile number')" value="{{ old('phone') }}" required maxlength="11" minlength="11" pattern="01[0-9]{9}" placeholder="01XXXXXXXXX" />
             @error('phone')
                 <flux:text variant="danger">{{ $message }}</flux:text>
             @enderror

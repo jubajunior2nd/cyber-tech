@@ -143,7 +143,7 @@ class StorefrontTest extends TestCase
             ->assertSee('data-account-menu', false)
             ->assertSee('storefront-account-menu__trigger--desktop', false)
             ->assertSee('storefront-account-menu__trigger--mobile', false)
-            ->assertSee('aria-label="Account"', false)
+            ->assertSee('aria-label="Log in or sign up"', false)
             ->assertSee('storefront-account-menu__icon', false)
             ->assertSee('href="'.route('login').'"', false)
             ->assertSee('href="'.route('register').'"', false)

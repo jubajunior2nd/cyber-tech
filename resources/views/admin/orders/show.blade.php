@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Order :number', ['number' => $order->order_number])">
-    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 p-6">
+    <div class="order-admin-detail mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 sm:p-6">
         @if (session('status'))
             <div class="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">{{ session('status') }}</div>
         @endif
@@ -9,8 +9,8 @@
             </div>
         @endif
 
-        <div>
-            <a class="text-sm text-emerald-800 underline" href="{{ route('admin.orders.index') }}">{{ __('Back to orders') }}</a>
+        <div class="relative overflow-hidden rounded-xl bg-zinc-950 px-5 py-6 text-white shadow-[0_16px_40px_rgb(24_24_27/12%)]">
+            <a class="text-sm font-bold text-emerald-300 hover:text-white" href="{{ route('admin.orders.index') }}">{{ __('Back to orders') }}</a>
             <h1 class="mt-2 text-2xl font-bold">{{ $order->order_number }}</h1>
         </div>
 

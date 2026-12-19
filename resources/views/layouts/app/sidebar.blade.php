@@ -8,7 +8,17 @@
         <flux:sidebar sticky collapsible="true" class="@if (! auth()->user()->staffProfile()->exists()) customer-account-sidebar @else border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 @endif">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
-                <flux:sidebar.collapse />
+                <button
+                    type="button"
+                    class="customer-sidebar-toggle"
+                    x-data
+                    x-on:click="$dispatch('flux-sidebar-toggle')"
+                    aria-label="{{ __('Toggle sidebar') }}"
+                    title="{{ __('Toggle sidebar') }}"
+                >
+                    <svg class="customer-sidebar-toggle__open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    <svg class="customer-sidebar-toggle__closed" viewBox="0 0 24  24" fill="none" aria-hidden="true"><path d="m10 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
@@ -25,9 +35,6 @@
                         </flux:sidebar.item>
                         <flux:sidebar.item icon="receipt-percent" :href="route('orders.index')" :current="request()->routeIs('orders.*')" wire:navigate>
                             {{ __('My orders') }}
-                        </flux:sidebar.item>
-                        <flux:sidebar.item icon="map-pin" :href="route('account.addresses.index')" :current="request()->routeIs('account.addresses.*')" wire:navigate>
-                            {{ __('Saved addresses') }}
                         </flux:sidebar.item>
                         <flux:sidebar.item icon="user-circle" :href="route('profile.edit')" :current="request()->routeIs('profile.edit')" wire:navigate>
                             {{ __('Profile') }}
@@ -126,12 +133,6 @@
                     <a href="{{ route('home') }}" aria-label="{{ __('Shop') }}" title="{{ __('Shop') }}" wire:navigate>
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5v14M18 5v14M3 9h18M3 15h18M8 9v6M16 9v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </a>
-                    <a href="{{ route('orders.index') }}" aria-label="{{ __('My orders') }}" title="{{ __('My orders') }}" @if (request()->routeIs('orders.*')) aria-current="page" @endif wire:navigate>
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                    </a>
-                    <a href="{{ route('account.addresses.index') }}" aria-label="{{ __('Saved addresses') }}" title="{{ __('Saved addresses') }}" @if (request()->routeIs('account.addresses.*')) aria-current="page" @endif wire:navigate>
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg>
-                    </a>
                     <a href="{{ route('profile.edit') }}" aria-label="{{ __('Profile') }}" title="{{ __('Profile') }}" @if (request()->routeIs('profile.edit')) aria-current="page" @endif wire:navigate>
                         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" /><path d="M5 20c.7-3.5 3.2-5.2 7-5.2s6.3 1.7 7 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
                     </a>
@@ -201,14 +202,6 @@
                                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5v14M18 5v14M3 9h18M3 15h18M8 9v6M16 9v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
                                 <span>{{ __('Shop') }}</span>
                             </a>
-                            <a href="{{ route('orders.index') }}" @if (request()->routeIs('orders.*')) aria-current="page" @endif wire:navigate>
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                                <span>{{ __('My orders') }}</span>
-                            </a>
-                            <a href="{{ route('account.addresses.index') }}" @if (request()->routeIs('account.addresses.*')) aria-current="page" @endif wire:navigate>
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg>
-                                <span>{{ __('Saved addresses') }}</span>
-                            </a>
                             <a href="{{ route('profile.edit') }}" @if (request()->routeIs('profile.edit')) aria-current="page" @endif wire:navigate>
                                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" /><path d="M5 20c.7-3.5 3.2-5.2 7-5.2s6.3 1.7 7 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
                                 <span>{{ __('Profile') }}</span>
@@ -259,12 +252,6 @@
                             <flux:menu.item :href="route('home')" icon="shopping-bag" wire:navigate>
                                 {{ __('Shop') }}
                             </flux:menu.item>
-                            <flux:menu.item :href="route('orders.index')" icon="receipt-percent" wire:navigate>
-                                {{ __('My orders') }}
-                            </flux:menu.item>
-                            <flux:menu.item :href="route('account.addresses.index')" icon="map-pin" wire:navigate>
-                                {{ __('Saved addresses') }}
-                            </flux:menu.item>
                         @endif
                         <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                             {{ __('Profile') }}
@@ -298,14 +285,6 @@
                 <a href="{{ route('home') }}" wire:navigate>
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5v14M18 5v14M3 9h18M3 15h18M8 9v6M16 9v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     <span>{{ __('Shop') }}</span>
-                </a>
-                <a href="{{ route('orders.index') }}" @if (request()->routeIs('orders.*')) aria-current="page" @endif>
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                    <span>{{ __('Orders') }}</span>
-                </a>
-                <a href="{{ route('account.addresses.index') }}" @if (request()->routeIs('account.addresses.*')) aria-current="page" @endif>
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.7" /></svg>
-                    <span>{{ __('Addresses') }}</span>
                 </a>
                 <a href="{{ route('profile.edit') }}" @if (request()->routeIs('profile.edit')) aria-current="page" @endif>
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" /><path d="M5 20c.7-3.5 3.2-5.2 7-5.2s6.3 1.7 7 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>

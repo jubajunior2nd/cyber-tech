@@ -4,10 +4,11 @@
             <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">{{ session('status') }}</div>
         @endif
 
-        <div>
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-800">{{ __('Order confirmation') }}</p>
+        <div class="order-detail-hero relative overflow-hidden rounded-xl bg-zinc-950 px-5 py-6 text-white shadow-[0_16px_40px_rgb(24_24_27/12%)] sm:px-7">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">{{ __('Order confirmation') }}</p>
             <h1 class="mt-2 text-3xl font-black tracking-tight">{{ $order->order_number }}</h1>
-            <p class="mt-2 text-sm text-zinc-600">{{ __('Placed :date', ['date' => $order->created_at->format('M j, Y H:i')]) }}</p>
+            <p class="mt-2 text-sm text-zinc-300">{{ __('Placed :date', ['date' => $order->created_at->format('M j, Y H:i')]) }}</p>
+            <div class="absolute -right-14 -top-16 size-40 rounded-full border-[32px] border-emerald-400/10" aria-hidden="true"></div>
         </div>
 
         @if ($guestLookupToken)
@@ -19,7 +20,7 @@
         @endif
 
         <div class="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
-            <section class="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+            <section class="order-detail-card overflow-hidden rounded-xl border border-stone-200 bg-white shadow-[0_12px_32px_rgb(24_24_27/6%)]">
                 <h2 class="border-b border-stone-200 p-5 text-lg font-bold">{{ __('Items') }}</h2>
                 <div class="divide-y divide-stone-100">
                     @foreach ($order->items as $item)

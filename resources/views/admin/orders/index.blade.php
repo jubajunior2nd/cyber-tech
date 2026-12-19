@@ -1,8 +1,8 @@
 <x-layouts::app :title="__('Order management')">
-    <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 p-6">
-        <div>
-            <h1 class="text-2xl font-bold">{{ __('Order management') }}</h1>
-            <p class="mt-1 text-sm text-zinc-600">{{ __('Customer delivery and order snapshots. Payment is not considered received until COD reconciliation.') }}</p>
+    <div class="order-admin-list mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 sm:p-6">
+        <div class="relative overflow-hidden rounded-xl bg-zinc-950 px-5 py-6 text-white shadow-[0_16px_40px_rgb(24_24_27/12%)]">
+            <h1 class="text-2xl font-black">{{ __('Order management') }}</h1>
+            <p class="mt-1 text-sm text-zinc-300">{{ __('Customer delivery and order snapshots. Payment is not considered received until COD reconciliation.') }}</p>
         </div>
 
         @if (session('status'))

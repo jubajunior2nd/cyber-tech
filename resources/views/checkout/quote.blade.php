@@ -1,14 +1,19 @@
 <x-layouts::storefront :title="__('Checkout quote')">
-    <div class="mx-auto flex max-w-3xl flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14">
-        <div>
+    <div class="checkout-quote-page mx-auto flex max-w-4xl flex-col gap-5 px-4 py-6 sm:px-8 sm:py-10">
+        <div class="checkout-quote-hero relative overflow-hidden rounded-xl bg-zinc-950 px-5 py-6 text-white shadow-[0_16px_40px_rgb(24_24_27/14%)] sm:px-7">
             <h1 class="text-3xl font-black tracking-tight">{{ __('Checkout quote') }}</h1>
-            <p class="mt-2 text-sm text-zinc-600">{{ __('Delivery estimate: :estimate', ['estimate' => $quote['delivery_estimate']]) }}</p>
+            <p class="mt-2 text-sm text-zinc-300">{{ __('Delivery estimate: :estimate', ['estimate' => $quote['delivery_estimate']]) }}</p>
+            <div class="mt-5 flex items-end justify-between gap-4 border-t border-white/10 pt-4">
+                <span class="text-sm text-zinc-400">{{ __('Estimated total') }}</span>
+                <span class="text-2xl font-black text-emerald-300">{{ $quote['currency'] }} {{ $quote['grand_total'] }}</span>
+            </div>
+            <div class="absolute -right-14 -top-16 size-40 rounded-full border-[32px] border-emerald-400/10" aria-hidden="true"></div>
         </div>
 
-        <section class="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        <section class="checkout-quote-items overflow-hidden rounded-xl border border-stone-200 bg-white shadow-[0_12px_32px_rgb(24_24_27/6%)]">
             <div class="divide-y divide-stone-100">
                 @foreach ($quote['lines'] as $line)
-                    <div class="flex flex-wrap justify-between gap-4 p-5">
+                    <div class="checkout-quote-line flex flex-wrap justify-between gap-4 p-5 transition hover:bg-emerald-50/40">
                         <div>
                             <p class="font-semibold">{{ $line['product'] }}</p>
                             <p class="mt-1 text-sm text-zinc-500">{{ __('SKU') }} · {{ $line['sku'] }} · {{ __('Quantity') }}: {{ $line['quantity'] }}</p>
@@ -27,20 +32,20 @@
             </dl>
         </section>
 
-        <form method="POST" action="{{ route('checkout.orders.store') }}" class="flex flex-col gap-5 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+        <form method="POST" action="{{ route('checkout.orders.store') }}" class="checkout-quote-actions overflow-hidden rounded-xl border border-stone-200 bg-white shadow-[0_12px_32px_rgb(24_24_27/6%)]">
             @csrf
             @foreach ($details as $field => $value)
                 @if ($value !== null)
                     <input type="hidden" name="{{ $field }}" value="{{ $value }}">
                 @endif
             @endforeach
-            <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+            <div class="mx-5 mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 sm:mx-7">
                 {{ __('This quote is refreshed when you place the order. Cash on delivery is due in full at delivery; the order does not mark payment as received until the delivery agent records collection and finance reconciles it.') }}
             </div>
-            <p class="text-sm text-zinc-600">{{ __('Inventory is reserved for :hours hours while this order awaits fulfillment.', ['hours' => config('orders.reservation_hours')]) }}</p>
-            <div class="flex flex-wrap justify-between gap-3">
+            <p class="mx-5 text-sm text-zinc-600 sm:mx-7">{{ __('Inventory is reserved for :hours hours while this order awaits fulfillment.', ['hours' => config('orders.reservation_hours')]) }}</p>
+            <div class="sticky bottom-0 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 bg-white/95 px-5 py-4 shadow-[0_-8px_24px_rgb(24_24_27/5%)] backdrop-blur sm:px-7">
                 <a class="rounded-lg border border-stone-300 px-5 py-3 font-semibold" href="{{ route('cart.index') }}">{{ __('Return to cart') }}</a>
-                <button class="rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white" type="submit">{{ __('Place COD order') }}</button>
+                <button class="checkout-place-order min-h-12 rounded-lg bg-emerald-800 px-5 py-3 font-bold text-white shadow-[0_10px_24px_rgb(6_95_70/18%)] transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-900" type="submit">{{ __('Place COD order') }}</button>
             </div>
         </form>
     </div>

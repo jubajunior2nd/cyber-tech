@@ -49,7 +49,7 @@ class RegistrationTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('href="'.route('dashboard').'"', false)
-            ->assertSee('Account');
+            ->assertSee('Dashboard');
         $this->assertDatabaseHas('audit_logs', [
             'action' => 'identity.customer.registered',
             'actor_id' => $user->id,

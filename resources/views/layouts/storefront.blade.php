@@ -6,7 +6,7 @@
     <body class="min-h-screen bg-stone-50 text-zinc-900 antialiased storefront-layout">
         <a class="skip-link" href="#main-content">{{ __('Skip to main content') }}</a>
         <header class="storefront-desktop-header border-b border-stone-200 bg-white" data-storefront-header>
-            <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8">
+            <div class="storefront-header-inner mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8">
                 <a class="inline-flex items-center" href="{{ route('home') }}" aria-label="{{ config('app.name') }} home" @if (request()->routeIs('home')) aria-current="page" @endif>
                     <img src="{{ asset('images/cybertech-01.png') }}" alt="{{ config('app.name', 'Cyber Tech') }}" class="h-9 w-auto max-w-44 object-contain sm:h-11 sm:max-w-56" />
                 </a>
@@ -26,8 +26,6 @@
                         <span>{{ __('Cart') }}</span>
                     </a>
                     @auth
-                        <a class="hidden text-zinc-600 transition hover:text-zinc-950 sm:inline" href="{{ route('orders.index') }}" @if (request()->routeIs('orders.index')) aria-current="page" @endif>{{ __('My orders') }}</a>
-                        <a class="hidden text-zinc-600 transition hover:text-zinc-950 sm:inline" href="{{ route('account.addresses.index') }}">{{ __('Addresses') }}</a>
                         <a class="hidden items-center gap-1.5 text-zinc-600 transition hover:text-zinc-950 sm:inline-flex" href="{{ route('profile.edit') }}" @if (request()->routeIs('profile.edit')) aria-current="page" @endif>
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                 <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" />
@@ -46,14 +44,15 @@
                         </a>
                     @endauth
                     @auth
-                        <a class="rounded-full border border-zinc-300 px-4 py-2 transition hover:border-zinc-950 hover:bg-zinc-950 hover:text-white" href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>
-                            {{ __('Account') }}
+                        <a class="storefront-auth-dashboard inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-zinc-950 hover:bg-zinc-950 hover:text-white" href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/></svg>
+                            {{ __('Dashboard') }}
                         </a>
                     @else
                         <details class="storefront-account-menu storefront-account-menu--desktop" data-account-menu>
                             <summary
                                 class="storefront-account-menu__trigger storefront-account-menu__trigger--desktop"
-                                aria-label="{{ __('Account') }}"
+                                aria-label="{{ __('Log in or sign up') }}"
                             >
                                 <svg class="storefront-account-menu__icon size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                     <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/>
@@ -63,7 +62,7 @@
                             <div class="storefront-account-menu__options">
                                 <a href="{{ route('login') }}">{{ __('Log in') }}</a>
                                 @if (Route::has('register'))
-                                    <a href="{{ route('register') }}">{{ __('Create account') }}</a>
+                                    <a href="{{ route('register') }}">{{ __('Sign up') }}</a>
                                 @endif
                             </div>
                         </details>
@@ -94,18 +93,11 @@
                 <span class="sr-only">{{ __('Cart') }}</span>
             </a>
             @auth
-                <a href="{{ route('orders.index') }}" aria-label="{{ __('My orders') }}" @if (request()->routeIs('orders.index')) aria-current="page" @endif>
+                <a href="{{ route('dashboard') }}" aria-label="{{ __('Dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>
                     <svg class="storefront-nav-icon size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/>
                     </svg>
-                    <span class="sr-only">{{ __('My orders') }}</span>
-                </a>
-                <a href="{{ route('dashboard') }}" aria-label="{{ __('Account') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>
-                    <svg class="storefront-nav-icon size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" />
-                        <path d="M5 20c.7-3.5 3.2-5.2 7-5.2s6.3 1.7 7 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-                    </svg>
-                    <span class="sr-only">{{ __('Account') }}</span>
+                    <span class="sr-only">{{ __('Dashboard') }}</span>
                 </a>
             @else
                 <a href="{{ route('orders.lookup') }}" aria-label="{{ __('Track order') }}" @if (request()->routeIs('orders.lookup')) aria-current="page" @endif>
@@ -119,7 +111,7 @@
                 <details class="storefront-account-menu storefront-account-menu--mobile" data-account-menu>
                     <summary
                         class="storefront-account-menu__trigger storefront-account-menu__trigger--mobile"
-                        aria-label="{{ __('Account') }}"
+                        aria-label="{{ __('Log in or sign up') }}"
                     >
                         <svg class="storefront-account-menu__icon size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/>
@@ -129,7 +121,7 @@
                     <div class="storefront-account-menu__options">
                         <a href="{{ route('login') }}">{{ __('Log in') }}</a>
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}">{{ __('Create account') }}</a>
+                            <a href="{{ route('register') }}">{{ __('Sign up') }}</a>
                         @endif
                     </div>
                 </details>

@@ -20,12 +20,6 @@
         <flux:menu.separator />
         <flux:menu.radio.group>
             @if (! auth()->user()->staffProfile()->exists())
-                <flux:menu.item :href="route('orders.index')" icon="receipt-percent" wire:navigate>
-                    {{ __('My orders') }}
-                </flux:menu.item>
-                <flux:menu.item :href="route('account.addresses.index')" icon="map-pin" wire:navigate>
-                    {{ __('Saved addresses') }}
-                </flux:menu.item>
             @endif
             <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                 {{ __('Profile settings') }}
